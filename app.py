@@ -1,3 +1,4 @@
+
 import os
 from dotenv import load_dotenv
 
@@ -9,7 +10,7 @@ from werkzeug.utils import secure_filename
 import mysql.connector
 
 app = Flask(__name__)
-app.secret_key = "elo_solidario_chave_secreta"
+app.secret_key = os.getenv("SECRET_KEY", "chave-local")
 
 # Configuração das imagens
 app.config["UPLOAD_FOLDER"] = os.path.join(
@@ -18,12 +19,17 @@ app.config["UPLOAD_FOLDER"] = os.path.join(
 
 os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
-# Conexão com o banco de dados
+# Conexão com o banco de dados TiDB
 banco = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="Sharlles6deabril",
-    database="elo_solidario"
+    host=os.getenv("DB_HOST"),
+    port=int(os.getenv("DB_PORT", "4000")),
+    user=(os.getenv("DB_USER") or "").strip(),
+    password=os.getenv("DB_PASSWORD"),
+    database=os.getenv("DB_NAME"),
+    ssl_ca=os.path.join(app.root_path, "isrgrootx1.pem"),
+    ssl_verify_cert=True,
+    ssl_verify_identity=True,
+    use_pure=True
 )
 
 
@@ -37,6 +43,8 @@ def inicio():
     cursor.close()
 
     return render_template("index.html", campanhas=campanhas)
+
+
 @app.route("/campanha/<int:id>")
 def detalhes_campanha(id):
     cursor = banco.cursor(dictionary=True)
@@ -57,9 +65,9 @@ def detalhes_campanha(id):
         campanha=campanha
     )
 
+
 @app.route("/contribuir/<int:id>", methods=["GET", "POST"])
 def contribuir(id):
-
     cursor = banco.cursor(dictionary=True)
 
     cursor.execute(
@@ -74,7 +82,6 @@ def contribuir(id):
         return "Campanha não encontrada!", 404
 
     if request.method == "POST":
-
         nome = request.form["nome"]
         email = request.form["email"]
         valor = float(request.form["valor"])
@@ -112,7 +119,6 @@ def contribuir(id):
         "contribuir.html",
         campanha=campanha
     )
-
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -153,7 +159,10 @@ def cadastro():
 
         try:
             cursor.execute(
-                "INSERT INTO usuarios (nome, email, senha) VALUES (%s, %s, %s)",
+                """
+                INSERT INTO usuarios (nome, email, senha)
+                VALUES (%s, %s, %s)
+                """,
                 (nome, email, senha)
             )
 
@@ -171,7 +180,6 @@ def cadastro():
 
 @app.route("/criar-vaquinha", methods=["GET", "POST"])
 def criar_vaquinha():
-
     if "usuario_id" not in session:
         return redirect(url_for("login"))
 
