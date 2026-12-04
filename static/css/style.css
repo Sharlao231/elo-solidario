@@ -1,0 +1,661 @@
+
+/* CONFIGURAÇÕES GERAIS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+}
+
+/* CABEÇALHO */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.logo h2 {
+    font-size: 24px;
+    color: #333333;
+}
+
+.cabecalho nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cabecalho nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #333333;
+    font-size: 14px;
+    padding: 9px 16px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+}
+
+.cabecalho nav a:hover {
+    background-color: #f5e5e5;
+}
+
+.cabecalho nav .icone-perfil {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+/* APRESENTAÇÃO PRINCIPAL */
+
+.apresentacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 20px 30px;
+}
+
+.texto-apresentacao {
+    width: 50%;
+}
+
+.texto-apresentacao h1 {
+    font-size: 40px;
+    color: #333333;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.texto-apresentacao p {
+    font-size: 14px;
+    color: #666666;
+    line-height: 1.5;
+    max-width: 450px;
+}
+
+/* CARROSSEL DE IMAGENS */
+
+.carrossel {
+    position: relative;
+    width: 38%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    background-color: #f8eeee;
+    border: 1px solid #cccccc;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.imagem-carrossel {
+    display: none;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    object-fit: cover;
+}
+
+.imagem-carrossel.ativa {
+    display: block;
+}
+
+.seta-carrossel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #333333;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.seta-carrossel:hover {
+    background-color: #ffffff;
+}
+
+.seta-carrossel.anterior {
+    left: 10px;
+}
+
+.seta-carrossel.proxima {
+    right: 10px;
+}
+
+/* BARRA DE AÇÕES */
+
+.barra-acoes {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 5px 30px;
+    margin-top: 5px;
+}
+
+.campo-busca {
+    display: flex;
+    align-items: center;
+    width: 240px;
+    height: 40px;
+    border: 1px solid #cccccc;
+    border-radius: 9px;
+    padding: 0 12px;
+    gap: 8px;
+}
+
+.campo-busca span {
+    font-size: 20px;
+    color: #777777;
+}
+
+.campo-busca input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 13px;
+}
+
+/* BOTÃO CRIAR VAQUINHA */
+
+.botao-criar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 18px;
+    background-color: #f8eeee;
+    border: 1px solid #cccccc;
+    border-radius: 9px;
+    font-size: 13px;
+    color: #333333;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.botao-criar:hover {
+    background-color: #f0dddd;
+}
+
+/* PÁGINA DE CRIAÇÃO */
+
+.pagina-criar {
+    background-color: #eeeeF2;
+    min-height: calc(100vh - 70px);
+    padding: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.pagina-criar > a {
+    color: #333333;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.pagina-criar form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    gap: 10px;
+}
+
+.pagina-criar label {
+    font-size: 15px;
+    color: #333333;
+    margin-top: 8px;
+}
+
+.pagina-criar input,
+.pagina-criar textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaaaaa;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: white;
+}
+
+.pagina-criar textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.pagina-criar input[type="file"] {
+    border: 1px dashed #999999;
+    padding: 25px;
+    background-color: white;
+}
+
+.pagina-criar button {
+    align-self: center;
+    margin-top: 15px;
+    padding: 13px 30px;
+    background-color: #dcecf5;
+    border: 1px solid #aaaaaa;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.pagina-criar button:hover {
+    background-color: #c8e1ef;
+}
+
+/* CAMPANHAS */
+
+.lista-campanhas {
+    padding: 40px 32px;
+}
+
+.lista-campanhas h2 {
+    font-size: 26px;
+    color: #333333;
+    margin-bottom: 25px;
+}
+
+.cards-campanhas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card-campanha {
+    display: block;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 18px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+}
+
+.card-campanha img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.card-campanha h3 {
+    font-size: 20px;
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.card-campanha p {
+    font-size: 14px;
+    color: #666666;
+    margin-bottom: 8px;
+}
+
+/* PROGRESSO DOS CARDS */
+
+.informacoes-progresso {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.informacoes-progresso strong {
+    color: #527f99;
+    font-size: 15px;
+}
+
+.informacoes-progresso span {
+    color: #777777;
+}
+
+.progresso-card {
+    display: block;
+    width: 100%;
+    height: 12px;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progresso-card::-webkit-progress-bar {
+    background-color: #e0e0e0;
+    border-radius: 20px;
+}
+
+.progresso-card::-webkit-progress-value {
+    background-color: #8bbbd4;
+    border-radius: 20px;
+}
+
+.progresso-card::-moz-progress-bar {
+    background-color: #8bbbd4;
+    border-radius: 20px;
+}
+
+.porcentagem-card {
+    color: #777777;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* DETALHES DA CAMPANHA */
+
+.detalhes-campanha {
+    background-color: #eeeeF2;
+    min-height: calc(100vh - 70px);
+    padding: 35px;
+}
+
+.detalhes-campanha > a {
+    color: #444444;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.detalhes-campanha h1 {
+    color: #333333;
+    font-size: 32px;
+    margin: 25px 0;
+}
+
+.imagem-detalhe {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.informacoes-campanha {
+    background-color: white;
+    max-width: 750px;
+    padding: 25px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+}
+
+.informacoes-campanha h2 {
+    color: #333333;
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.informacoes-campanha p {
+    color: #555555;
+    font-size: 15px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.informacoes-campanha button {
+    background-color: #dcecf5;
+    border: 1px solid #aaaaaa;
+    border-radius: 10px;
+    padding: 13px 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.informacoes-campanha button:hover {
+    background-color: #c8e1ef;
+}
+
+.botao-contribuir {
+    display: inline-block;
+    background-color: #dcecf5;
+    border: 1px solid #aaaaaa;
+    border-radius: 10px;
+    padding: 13px 30px;
+    font-size: 15px;
+    color: #333333;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.botao-contribuir:hover {
+    background-color: #c8e1ef;
+}
+
+/* BARRA DE PROGRESSO DOS DETALHES */
+
+.barra-progresso {
+    display: block;
+    width: 100%;
+    height: 16px;
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0 8px;
+}
+
+.barra-progresso::-webkit-progress-bar {
+    background-color: #e0e0e0;
+    border-radius: 20px;
+}
+
+.barra-progresso::-webkit-progress-value {
+    background-color: #8bbbd4;
+    border-radius: 20px;
+}
+
+.barra-progresso::-moz-progress-bar {
+    background-color: #8bbbd4;
+    border-radius: 20px;
+}
+
+/* PÁGINA DE CONTRIBUIÇÃO */
+
+.pagina-contribuir {
+    background-color: #eeeeF2;
+    min-height: calc(100vh - 70px);
+    padding: 35px 25px;
+}
+
+.voltar-contribuicao {
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    color: #444444;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.voltar-contribuicao:hover {
+    text-decoration: underline;
+}
+
+.conteudo-contribuicao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.resumo-contribuicao {
+    background-color: white;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #dddddd;
+}
+
+.etiqueta-contribuicao {
+    display: inline-block;
+    color: #527f99;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.resumo-contribuicao h1 {
+    color: #333333;
+    font-size: 32px;
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.resumo-contribuicao h2 {
+    color: #333333;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.resumo-contribuicao p {
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.valores-campanha {
+    border-top: 1px solid #dddddd;
+    margin-top: 25px;
+    padding-top: 15px;
+}
+
+.valores-campanha p {
+    color: #444444;
+    margin-bottom: 10px;
+}
+
+/* FORMULÁRIO DE CONTRIBUIÇÃO */
+
+.formulario-contribuicao {
+    background-color: white;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #dddddd;
+}
+
+.formulario-contribuicao h2 {
+    color: #333333;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.formulario-contribuicao > p {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.formulario-contribuicao form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.formulario-contribuicao label {
+    color: #444444;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.formulario-contribuicao input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cccccc;
+    border-radius: 9px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+.formulario-contribuicao input:focus {
+    outline: none;
+    border-color: #8bbbd4;
+    box-shadow: 0 0 0 2px rgba(139, 187, 212, 0.2);
+}
+
+.formulario-contribuicao button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background-color: #dcecf5;
+    border: 1px solid #aaaaaa;
+    border-radius: 9px;
+    color: #333333;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.formulario-contribuicao button:hover {
+    background-color: #c8e1ef;
+}
+
+.formulario-contribuicao .aviso-contribuicao {
+    margin-top: 20px;
+    margin-bottom: 0;
+    padding: 12px;
+    background-color: #f3f6f8;
+    border-radius: 8px;
+    color: #666666;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 750px) {
+    .conteudo-contribuicao {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .resumo-contribuicao,
+    .formulario-contribuicao {
+        padding: 25px;
+    }
+
+    .resumo-contribuicao h1 {
+        font-size: 26px;
+    }
+
+    .apresentacao {
+        flex-direction: column;
+    }
+
+    .texto-apresentacao,
+    .carrossel {
+        width: 100%;
+        max-width: 100%;
+    }
+}

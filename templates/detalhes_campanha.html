@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ campanha.titulo }} - Elo Solidário</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="logo">
+            <h2>Elo Solidário</h2>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('criar_vaquinha') }}">Criar Vaquinha</a>
+            <a href="{{ url_for('inicio') }}">Explorar</a>
+            <a href="{{ url_for('login') }}">Entrar</a>
+
+            <img
+                src="{{ url_for('static', filename='img/perfil.svg') }}"
+                alt="Perfil"
+                class="icone-perfil"
+            >
+        </nav>
+    </header>
+
+    <main class="detalhes-campanha">
+
+        <a href="{{ url_for('inicio') }}">← Voltar para campanhas</a>
+
+        <h1>{{ campanha.titulo }}</h1>
+
+        {% if campanha.imagem %}
+            <img
+                src="{{ url_for('static', filename='uploads/' + campanha.imagem) }}"
+                alt="{{ campanha.titulo }}"
+                class="imagem-detalhe"
+            >
+        {% endif %}
+
+        <section class="informacoes-campanha">
+
+            <h2>Sobre esta campanha</h2>
+
+            <p>{{ campanha.descricao }}</p>
+
+            <p>
+                <strong>Meta:</strong>
+                R$ {{ "%.2f"|format(campanha.meta) }}
+            </p>
+
+            <p>
+                <strong>Arrecadado:</strong>
+                R$ {{ "%.2f"|format(campanha.arrecadado) }}
+            </p>
+
+            {% set progresso = (campanha.arrecadado / campanha.meta * 100) if campanha.meta > 0 else 0 %}
+
+            <progress
+                class="barra-progresso"
+                value="{{ campanha.arrecadado }}"
+                max="{{ campanha.meta }}">
+            </progress>
+
+            <p>
+                {{ "%.1f"|format(progresso) }}% da meta alcançada
+            </p>
+
+            <a
+                href="{{ url_for('contribuir', id=campanha.id) }}"
+                class="botao-contribuir"
+            >
+                Contribuir
+            </a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

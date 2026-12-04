@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elo Solidário</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            <h2>Elo Solidário</h2>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('criar_vaquinha') }}">Criar Vaquinha</a>
+            <a href="#campanhas">Explorar</a>
+            <a href="{{ url_for('login') }}">Entrar</a>
+
+            <img
+                src="{{ url_for('static', filename='img/perfil.svg') }}"
+                alt="Perfil"
+                class="icone-perfil"
+            >
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="apresentacao">
+
+            <div class="texto-apresentacao">
+
+                <h1>Unindo Pessoas,<br> Transformando vidas.</h1>
+
+                <p>
+                    Toda causa merece uma oportunidade.
+                    Encontre uma campanha, contribua e faça parte da mudança.
+                </p>
+
+            </div>
+
+            <div class="carrossel">
+
+                <button class="seta-carrossel anterior" onclick="mudarImagem(-1)" aria-label="Imagem anterior">
+                    &#10094;
+                </button>
+
+                <img
+                    src="{{ url_for('static', filename='img/carrossel/foto1.jpg') }}"
+                    alt="Imagem de solidariedade"
+                    class="imagem-carrossel ativa"
+                >
+
+                <img
+                    src="{{ url_for('static', filename='img/carrossel/foto2.jpg') }}"
+                    alt="Imagem de solidariedade"
+                    class="imagem-carrossel"
+                >
+
+                <img
+                    src="{{ url_for('static', filename='img/carrossel/foto3.jpg') }}"
+                    alt="Imagem de solidariedade"
+                    class="imagem-carrossel"
+                >
+
+                <button class="seta-carrossel proxima" onclick="mudarImagem(1)" aria-label="Próxima imagem">
+                    &#10095;
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="barra-acoes">
+
+            <div class="campo-busca">
+                <span>⌕</span>
+
+                <input
+                    type="text"
+                    placeholder="Buscar vaquinhas..."
+                >
+            </div>
+
+            <a href="{{ url_for('criar_vaquinha') }}" class="botao-criar">
+                + Criar Vaquinha
+            </a>
+
+        </section>
+
+        <section class="lista-campanhas" id="campanhas">
+
+            <h2>Campanhas em destaque</h2>
+
+            <div class="cards-campanhas">
+
+                {% if campanhas %}
+
+                    {% for campanha in campanhas %}
+
+                        <a
+                            href="{{ url_for('detalhes_campanha', id=campanha.id) }}"
+                            class="card-campanha"
+                        >
+
+                            {% if campanha.imagem %}
+                                <img
+                                    src="{{ url_for('static', filename='uploads/' + campanha.imagem) }}"
+                                    alt="{{ campanha.titulo }}"
+                                >
+                            {% endif %}
+
+                            <h3>{{ campanha.titulo }}</h3>
+
+                            <p>{{ campanha.descricao }}</p>
+
+                            {% set progresso = (campanha.arrecadado / campanha.meta * 100) if campanha.meta > 0 else 0 %}
+
+                            <div class="informacoes-progresso">
+
+                                <strong>
+                                    R$ {{ "%.2f"|format(campanha.arrecadado) }}
+                                </strong>
+
+                                <span>
+                                    de R$ {{ "%.2f"|format(campanha.meta) }}
+                                </span>
+
+                            </div>
+
+                            <progress
+                                class="progresso-card"
+                                value="{{ campanha.arrecadado }}"
+                                max="{{ campanha.meta }}"
+                            ></progress>
+
+                            <p class="porcentagem-card">
+                                {{ "%.1f"|format(progresso) }}% arrecadado
+                            </p>
+
+                        </a>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>Nenhuma campanha cadastrada ainda.</p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        let indiceAtual = 0;
+
+        const imagens = document.querySelectorAll(".imagem-carrossel");
+
+        function mostrarImagem(indice) {
+            imagens.forEach(imagem => {
+                imagem.classList.remove("ativa");
+            });
+
+            indiceAtual = (indice + imagens.length) % imagens.length;
+
+            imagens[indiceAtual].classList.add("ativa");
+        }
+
+        function mudarImagem(direcao) {
+            mostrarImagem(indiceAtual + direcao);
+        }
+    </script>
+
+</body>
+
+</html>

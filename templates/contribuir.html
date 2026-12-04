@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contribuir - Elo Solidário</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <div class="logo">
+            <h2>Elo Solidário</h2>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('criar_vaquinha') }}">Criar Vaquinha</a>
+            <a href="{{ url_for('inicio') }}">Explorar</a>
+            <a href="{{ url_for('login') }}">Entrar</a>
+
+            <img
+                src="{{ url_for('static', filename='img/perfil.svg') }}"
+                alt="Perfil"
+                class="icone-perfil"
+            >
+        </nav>
+    </header>
+
+    <main class="pagina-contribuir">
+
+        <a class="voltar-contribuicao"
+           href="{{ url_for('detalhes_campanha', id=campanha.id) }}">
+            ← Voltar para campanha
+        </a>
+
+        <div class="conteudo-contribuicao">
+
+            <section class="resumo-contribuicao">
+                <span class="etiqueta-contribuicao">SUA AJUDA FAZ A DIFERENÇA</span>
+
+                <h1>Faça parte dessa história.</h1>
+
+                <h2>{{ campanha.titulo }}</h2>
+
+                <p>{{ campanha.descricao }}</p>
+
+                <div class="valores-campanha">
+                    <p>
+                        <strong>Meta:</strong>
+                        R$ {{ "%.2f"|format(campanha.meta) }}
+                    </p>
+
+                    <p>
+                        <strong>Arrecadado:</strong>
+                        R$ {{ "%.2f"|format(campanha.arrecadado) }}
+                    </p>
+                </div>
+            </section>
+
+            <section class="formulario-contribuicao">
+
+                <h2>Dados da contribuição</h2>
+
+                <p>Preencha seus dados para registrar sua contribuição.</p>
+
+                <form action="{{ url_for('contribuir', id=campanha.id) }}" method="POST">
+
+                    <label for="nome">Seu nome</label>
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="email">Seu e-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        maxlength="150"
+                        required
+                    >
+
+                    <label for="valor">Valor da contribuição (R$)</label>
+                    <input
+                        type="number"
+                        id="valor"
+                        name="valor"
+                        placeholder="Ex: 50,00"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <button type="submit">
+                        Confirmar contribuição
+                    </button>
+
+                </form>
+
+                <p class="aviso-contribuicao">
+                    Esta é uma contribuição simulada para fins acadêmicos.
+                    Nenhum pagamento real será realizado.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

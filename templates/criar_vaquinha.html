@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Vaquinha - Elo Solidário</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="cabecalho">
+
+        <div class="logo">
+            <h2>Elo Solidário</h2>
+        </div>
+
+        <nav>
+            <a href="/criar-vaquinha">Criar Vaquinha</a>
+            <a href="/">Explorar</a>
+            <a href="/login">Entrar</a>
+
+            <img
+                src="{{ url_for('static', filename='img/perfil.svg') }}"
+                alt="Perfil"
+                class="icone-perfil"
+            >
+        </nav>
+
+    </header>
+
+    <main class="pagina-criar">
+
+        <a href="/">← Voltar</a>
+
+        <h1>Criar Sua Vaquinha</h1>
+
+        <form action="/criar-vaquinha" method="POST" enctype="multipart/form-data">
+
+            <label for="titulo">Título da campanha</label>
+            <input
+                type="text"
+                id="titulo"
+                name="titulo"
+                placeholder="Ex: Ajuda para comprar um remédio"
+                required
+            >
+
+            <label for="descricao">Descrição da campanha</label>
+            <textarea
+                id="descricao"
+                name="descricao"
+                placeholder="Conte mais sobre sua campanha..."
+                required
+            ></textarea>
+
+            <label for="meta">Meta de arrecadação</label>
+            <input
+                type="number"
+                id="meta"
+                name="meta"
+                placeholder="Ex: 6000"
+                min="1"
+                step="0.01"
+                required
+            >
+
+            <label for="imagem">Imagem da campanha</label>
+            <input
+                type="file"
+                id="imagem"
+                name="imagem"
+                accept="image/*"
+            >
+
+            <button type="submit">Publicar vaquinha</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
